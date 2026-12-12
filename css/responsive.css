@@ -1,0 +1,633 @@
+/* Progressive layout enhancements: tablet, desktop, and wide desktop */
+
+@media (min-width: 768px) {
+  :root {
+    --page-gutter: 1.5rem;
+    --section-space: 4.5rem;
+  }
+
+  .motorcycle-list,
+  .motorcycle-catalog .motorcycle-list,
+  .store-list,
+  .knowledge-categories,
+  .garage-article-grid,
+  .garage-category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .brand-spirit {
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.8fr);
+    gap: var(--space-7);
+  }
+
+  main > section[aria-labelledby="brandStoryTitle"] {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+  }
+
+  main > section[aria-labelledby="brandStoryTitle"]::before {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: stretch;
+    aspect-ratio: auto;
+    min-height: 16rem;
+  }
+
+  main > section[aria-labelledby="brandStoryTitle"] > h2,
+  main > section[aria-labelledby="brandStoryTitle"] > article {
+    grid-column: 2;
+  }
+
+  main > section[aria-labelledby="brandStoryTitle"] > h2 {
+    grid-row: 1;
+  }
+
+  main > section[aria-labelledby="brandStoryTitle"] > article {
+    grid-row: 2;
+  }
+
+  .brand-statistics dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .knowledge-recommendations .knowledge-card {
+    grid-template-columns: minmax(12rem, 0.8fr) minmax(0, 1.2fr);
+  }
+
+  .knowledge-recommendations .knowledge-card img {
+    grid-row: span 3;
+    height: 100%;
+    min-height: 12rem;
+    margin: 0;
+  }
+
+  .motorcycle-catalog form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .specifications dl,
+  .calculation-results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #motorcycleConfigurator {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #motorcycleConfigurator > .configurator-model,
+  #motorcycleConfigurator > .configurator-colors,
+  #motorcycleConfigurator > .configurator-accessories {
+    grid-column: 1;
+  }
+
+  #motorcycleConfigurator > .configurator-preview {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+  }
+
+  #motorcycleConfigurator > .configurator-summary {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  #motorcycleConfigurator > .configurator-preview figure {
+    position: sticky;
+    top: calc(7rem + var(--space-4));
+  }
+
+  #purchaseCalculator {
+    grid-template-columns: minmax(0, 1.1fr) minmax(17rem, 0.9fr);
+  }
+
+  #purchaseCalculator > fieldset {
+    grid-column: 1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  }
+
+  #purchaseCalculator > .calculator-results {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+  }
+
+  #purchaseCalculator > .budget-analysis {
+    grid-column: 2;
+    grid-row: 5;
+  }
+
+  #purchaseCalculator .calculation-results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-actions {
+    grid-column: 1 / -1;
+  }
+
+  #testRideForm fieldset,
+  #contactForm fieldset {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: var(--space-3) var(--space-4);
+  }
+
+  #testRideForm fieldset:last-of-type {
+    display: block;
+  }
+
+  #testRideForm fieldset:last-of-type label {
+    align-items: center;
+  }
+
+  #knowledgeQuiz fieldset {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  }
+
+  #knowledgeQuiz legend,
+  #knowledgeQuiz #quizQuestion,
+  #knowledgeQuiz #quizFeedback {
+    grid-column: 1 / -1;
+  }
+
+  .site-footer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .copyright {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  :root {
+    --header-height: 7.5rem;
+  }
+
+  .site-header {
+    gap: 0 var(--space-4);
+    padding-block: 0.65rem;
+  }
+
+  .primary-navigation {
+    order: 3;
+    width: 100%;
+    margin: 0;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .primary-navigation ul {
+    width: max-content;
+    gap: clamp(0.5rem, 2vw, 1.15rem);
+  }
+
+  .primary-navigation a {
+    min-height: 2.5rem;
+    font-size: var(--font-size-xs);
+  }
+
+  .menu-toggle {
+    display: none;
+    margin-left: auto;
+  }
+
+  html.navigation-ready .menu-toggle {
+    display: inline-flex;
+  }
+
+  html.navigation-ready .primary-navigation {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transition:
+      max-height var(--transition-base),
+      opacity var(--transition-fast),
+      visibility 0s linear var(--transition-base);
+  }
+
+  html.navigation-ready .primary-navigation.is-open {
+    max-height: 70vh;
+    overflow-x: auto;
+    overflow-y: hidden;
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .site-footer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product-detail {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.85fr);
+  }
+}
+
+@media (max-width: 767.98px) {
+  :root {
+    --page-gutter: 1rem;
+    --section-space: 3.5rem;
+    --button-min-height: 3rem;
+    --header-height: 0rem;
+  }
+
+  html {
+    scroll-padding-top: 1rem;
+  }
+
+  .site-header {
+    position: relative;
+    min-height: 0;
+    gap: 0.5rem var(--space-3);
+  }
+
+  .brand-logo {
+    width: 2.4rem;
+  }
+
+  .brand-name {
+    font-size: 1rem;
+  }
+
+  .menu-toggle {
+    padding-inline: 0.65rem;
+    font-size: var(--font-size-xs);
+  }
+
+  .primary-navigation {
+    padding-block: 0.35rem 0.15rem;
+  }
+
+  .primary-navigation ul {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 0.15rem 0.5rem;
+  }
+
+  .primary-navigation li {
+    flex: 0 0 auto;
+  }
+
+  .primary-navigation a {
+    min-height: 2.4rem;
+    padding-inline: 0.35rem;
+    font-size: 0.75rem;
+  }
+
+  .primary-navigation li:nth-last-child(3) a {
+    padding-inline: 0.55rem;
+  }
+
+  .hero {
+    min-height: 38rem;
+    align-items: end;
+    padding-block: 4rem;
+  }
+
+  .hero::after {
+    background: linear-gradient(0deg, rgb(17 18 20 / 98%) 5%, rgb(17 18 20 / 68%) 58%, rgb(17 18 20 / 12%));
+  }
+
+  .hero-image {
+    inset: 0 0 auto;
+    width: 100%;
+    height: 65%;
+    opacity: 0.78;
+  }
+
+  .hero-content h1 {
+    max-width: 10ch;
+    font-size: clamp(2.6rem, 14vw, 4.4rem);
+  }
+
+  .hero .button {
+    margin: 0.25rem 0.3rem 0.25rem 0;
+  }
+
+  .motorcycle-list,
+  .motorcycle-catalog .motorcycle-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .brand-spirit {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .brand-spirit h2 {
+    max-width: 18ch;
+  }
+
+  .brand-statistics dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .knowledge-recommendations .knowledge-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .knowledge-recommendations .knowledge-card img {
+    grid-row: auto;
+    min-height: 0;
+    margin-bottom: var(--space-4);
+  }
+
+  .motorcycle-catalog form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .product-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .product-summary fieldset {
+    padding: var(--space-4);
+  }
+
+  .specifications dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .comparison-table-wrapper table {
+    min-width: 680px;
+  }
+
+  #motorcycleConfigurator {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #motorcycleConfigurator > section {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  #motorcycleConfigurator > .configurator-preview figure {
+    position: static;
+  }
+
+  #purchaseCalculator {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #purchaseCalculator > fieldset,
+  #purchaseCalculator > section,
+  #purchaseCalculator > .form-actions,
+  #purchaseCalculator > .copy-fallback {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  #purchaseCalculator > fieldset {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #purchaseCalculator > fieldset legend {
+    grid-column: 1;
+  }
+
+  #purchaseCalculator .calculation-results {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #purchaseCalculator > fieldset {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #testRideForm fieldset,
+  #contactForm fieldset {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #testRideForm fieldset:last-of-type {
+    display: grid;
+  }
+
+  #testRideForm fieldset:last-of-type legend {
+    grid-column: 1;
+  }
+
+  #testRideForm fieldset:last-of-type label {
+    align-items: flex-start;
+  }
+
+  .store-list,
+  .knowledge-categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .garage-article-grid,
+  .garage-category-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #garageArticleView:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "header"
+      "tools"
+      "reading-status"
+      "share-status"
+      "fallback-label"
+      "fallback-input"
+      "toc"
+      "content"
+      "related";
+  }
+
+  .garage-article-toc {
+    position: static;
+    max-height: none;
+  }
+
+  .garage-reading-tools {
+    align-items: flex-start;
+  }
+
+  .modification-topics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #knowledgeQuiz fieldset {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #knowledgeQuiz legend,
+  #knowledgeQuiz #quizQuestion,
+  #knowledgeQuiz #quizFeedback {
+    grid-column: 1;
+  }
+
+  .site-footer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .copyright {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 420px) {
+  .store-list,
+  .knowledge-categories,
+  .garage-article-grid,
+  .garage-category-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .garage-search-controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .garage-search-controls > button,
+  .garage-hero-actions > .button,
+  .garage-font-controls > button,
+  .garage-share-controls > button {
+    width: 100%;
+  }
+
+  .form-actions,
+  #testRideForm .form-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .form-actions button,
+  .form-actions a,
+  #testRideForm .form-actions button {
+    width: 100%;
+  }
+
+  .product-summary button,
+  .product-summary .button {
+    width: 100%;
+    margin: var(--space-2) 0 0;
+  }
+
+  .product-summary button + .button {
+    margin-left: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --page-gutter: 2rem;
+    --section-space: clamp(4.5rem, 7vw, 6rem);
+  }
+
+  .site-header {
+    flex-wrap: nowrap;
+    min-height: var(--header-height);
+    gap: var(--space-4);
+    padding-block: 0;
+  }
+
+  .primary-navigation {
+    order: initial;
+    width: auto;
+    overflow: visible;
+    max-height: none;
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+    transition: none;
+  }
+
+  .primary-navigation ul {
+    width: auto;
+    flex-wrap: nowrap;
+    gap: clamp(0.5rem, 1.2vw, 1.25rem);
+  }
+
+  .primary-navigation a {
+    min-height: 2.75rem;
+    padding-inline: 0.2rem;
+    font-size: var(--font-size-sm);
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .hero {
+    min-height: min(46rem, calc(100svh - var(--header-height)));
+    align-items: center;
+    padding-block: clamp(3rem, 8vw, 7rem);
+  }
+
+  .hero::after {
+    background: linear-gradient(90deg, rgb(17 18 20 / 95%) 0%, rgb(17 18 20 / 75%) 45%, rgb(17 18 20 / 18%) 100%);
+  }
+
+  .hero-image {
+    inset: 0 0 0 auto;
+    width: min(75%, 1050px);
+    height: 100%;
+    opacity: 0.9;
+  }
+
+  .hero-content h1 {
+    max-width: 12ch;
+    font-size: var(--font-size-display);
+  }
+
+  .hero-content > p:not(.eyebrow) {
+    margin-bottom: var(--space-6);
+  }
+
+  .motorcycle-list,
+  .motorcycle-catalog .motorcycle-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .brand-statistics dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .motorcycle-catalog form {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .product-detail {
+    grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.8fr);
+    gap: clamp(var(--space-5), 5vw, var(--space-8));
+  }
+
+  .specifications dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .store-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .knowledge-categories {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .garage-article-grid,
+  .garage-category-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .site-footer {
+    grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --page-gutter: 2rem;
+    --section-space: 6.5rem;
+  }
+
+  .hero {
+    min-height: 50rem;
+  }
+}

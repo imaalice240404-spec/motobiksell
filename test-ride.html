@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="填寫 SPEED RIDER 試乘預約表單，選擇車款、門市、日期與時段。">
+  <title>預約試乘｜SPEED RIDER 狂飆機車販賣</title>
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/pages.css"><link rel="stylesheet" href="css/responsive.css"><link rel="stylesheet" href="css/animations.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div id="readingProgress" class="reading-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="SPEED RIDER 狂飆機車販賣首頁"><span class="brand-logo" aria-hidden="true">SR</span><span class="brand-name">SPEED RIDER<span>狂飆機車販賣</span></span></a>
+    <button id="menuToggle" class="menu-toggle" type="button" aria-controls="primaryNavigation" aria-expanded="false" aria-label="開啟或關閉主選單"><span>主選單</span></button>
+    <nav id="primaryNavigation" class="primary-navigation" aria-label="主要導覽"><ul><li><a href="index.html">首頁</a></li><li><a href="motorcycles.html">所有車款</a></li><li><a href="motorcycle-detail.html">車款介紹</a></li><li><a href="comparison.html">車款比較</a></li><li><a href="configurator.html">客製選車</a></li><li><a href="calculator.html">購車試算</a></li><li><a href="test-ride.html" aria-current="page">預約試乘</a></li><li><a href="about.html">品牌資訊</a></li><li><a href="about.html#rider-garage">RIDER GARAGE</a></li></ul></nav>
+  </header>
+  <main id="mainContent">
+    <section class="page-intro" aria-labelledby="pageTitle"><h1 id="pageTitle">預約試乘</h1><p>填寫聯絡資料與預約偏好，門市人員將與你確認安排。</p></section>
+    <article class="test-ride-note"><h2>預約須知</h2><p>此頁為前端示範表單，目前未連接預約服務；資料只在本頁進行格式檢查，不會送出或保存。請啟用 JavaScript 以使用格式檢查。</p></article>
+    <form id="testRideForm" action="test-ride.html" method="post" novalidate>
+      <fieldset><legend>聯絡資料</legend>
+        <label for="riderName">姓名</label><input id="riderName" name="name" type="text" autocomplete="name" required>
+        <label for="riderPhone">聯絡電話</label><input id="riderPhone" name="phone" type="tel" autocomplete="tel" required>
+        <label for="riderEmail">Email</label><input id="riderEmail" name="email" type="email" autocomplete="email" required>
+      </fieldset>
+      <fieldset><legend>試乘安排</legend>
+        <label for="testRideModel">試乘車款</label><select id="testRideModel" name="model" required><option value="">請選擇車款</option><option value="street-150">街跑 150</option><option value="adventure-300">探險 300</option><option value="classic-250">經典 250</option></select>
+        <label for="testRideStore">試乘門市</label><select id="testRideStore" name="store" required><option value="">請選擇門市</option><option value="taipei">台北展示中心</option><option value="taichung">台中展示中心</option><option value="kaohsiung">高雄展示中心</option></select>
+        <label for="testRideDate">預約日期</label><input id="testRideDate" name="date" type="date" required>
+        <label for="testRideTime">預約時段</label><select id="testRideTime" name="time" required><option value="">請選擇時段</option><option value="morning">上午 09:00–12:00</option><option value="afternoon">下午 13:00–17:00</option><option value="evening">傍晚 17:00–19:00</option></select>
+      </fieldset>
+      <fieldset><legend>個人資料使用同意</legend><label for="privacyConsent"><input id="privacyConsent" name="privacyConsent" type="checkbox" value="accepted" required>我已閱讀並同意個人資料蒐集與使用說明。</label></fieldset>
+      <div id="testRideErrors" class="form-errors" role="alert" aria-live="assertive"></div>
+      <div class="form-actions"><button type="submit" disabled>檢查預約資料</button><button type="reset">清除表單</button></div>
+    </form>
+    <section id="testRideResult" class="form-result" aria-labelledby="resultTitle" aria-live="polite"><h2 id="resultTitle">表單狀態</h2><p>此為前端示範表單，輸入資料不會送出或保存。</p></section>
+  </main>
+  <footer class="site-footer">
+    <section class="footer-about" aria-labelledby="footerBrandTitle"><h2 id="footerBrandTitle">SPEED RIDER 狂飆機車販賣</h2><p>陪伴每位騎士探索道路，以適合你的車款開啟不平凡旅程。</p></section>
+    <nav class="footer-navigation" aria-label="快速導覽"><h2>快速導覽</h2><ul><li><a href="motorcycles.html">所有車款</a></li><li><a href="comparison.html">車款比較</a></li><li><a href="configurator.html">客製選車</a></li><li><a href="calculator.html">購車試算</a></li><li><a href="test-ride.html">預約試乘</a></li><li><a href="about.html#rider-garage">RIDER GARAGE</a></li></ul></nav>
+    <section class="footer-contact" aria-labelledby="footerContactTitle"><h2 id="footerContactTitle">聯絡資訊</h2><address>服務專線：<a href="tel:+886-2-2345-6789">02-2345-6789</a><br>電子郵件：<a href="mailto:service@speedrider.example">service@speedrider.example</a></address></section>
+    <nav class="footer-social" aria-label="社群連結"><h2>追蹤我們</h2><ul><li><a href="https://www.facebook.com/" aria-label="Facebook（另開新分頁）">Facebook</a></li><li><a href="https://www.instagram.com/" aria-label="Instagram（另開新分頁）">Instagram</a></li></ul></nav>
+    <p class="copyright"><small>&copy; 2026 SPEED RIDER 狂飆機車販賣。保留一切權利。</small></p>
+  </footer>
+</body>
+</html>

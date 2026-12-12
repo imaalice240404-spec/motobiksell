@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="使用 SPEED RIDER 購車預算試算，估算貸款金額、每月付款與改裝預算。">
+  <title>購車預算試算｜SPEED RIDER 狂飆機車販賣</title>
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/pages.css"><link rel="stylesheet" href="css/responsive.css"><link rel="stylesheet" href="css/animations.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div id="readingProgress" class="reading-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="SPEED RIDER 狂飆機車販賣首頁"><span class="brand-logo" aria-hidden="true">SR</span><span class="brand-name">SPEED RIDER<span>狂飆機車販賣</span></span></a>
+    <button id="menuToggle" class="menu-toggle" type="button" aria-controls="primaryNavigation" aria-expanded="false" aria-label="開啟或關閉主選單"><span>主選單</span></button>
+    <nav id="primaryNavigation" class="primary-navigation" aria-label="主要導覽"><ul><li><a href="index.html">首頁</a></li><li><a href="motorcycles.html">所有車款</a></li><li><a href="motorcycle-detail.html">車款介紹</a></li><li><a href="comparison.html">車款比較</a></li><li><a href="configurator.html">客製選車</a></li><li><a href="calculator.html" aria-current="page">購車試算</a></li><li><a href="test-ride.html">預約試乘</a></li><li><a href="about.html">品牌資訊</a></li><li><a href="about.html#rider-garage">RIDER GARAGE</a></li></ul></nav>
+  </header>
+  <main id="mainContent">
+    <section class="page-intro" aria-labelledby="pageTitle"><h1 id="pageTitle">購車預算試算</h1><p>整合車款、客製配件、必要費用與貸款條件，估算購車所需預算。</p></section>
+    <form id="purchaseCalculator" action="calculator.html" method="get" novalidate>
+      <fieldset class="calculator-vehicle">
+        <legend>車款與客製配置</legend>
+        <label for="calculatorModel">選擇車款</label>
+        <select id="calculatorModel" name="model"></select>
+        <figure class="calculator-motorcycle">
+          <img id="calculatorMotorcycleImage" src="images/motorcycles/street-150.jpg" alt="街跑 150 示範車款照片">
+          <figcaption id="calculatorModelSpecs"></figcaption>
+        </figure>
+        <p id="calculatorQuoteMessage" class="status-message" role="status" aria-live="polite"></p>
+        <h3>已帶入客製配件</h3>
+        <ul id="calculatorAccessoryList"><li>沒有帶入客製配件。</li></ul>
+      </fieldset>
+      <fieldset class="calculator-fees">
+        <legend>購車額外費用（示範估算）</legend>
+        <p class="form-hint">預設值僅供估算，實際金額依車商、保險公司及相關主管機關公告為準。</p>
+        <label for="insuranceFee">保險費（新臺幣）</label>
+        <div class="field-control">
+          <input id="insuranceFee" name="insuranceFee" type="number" min="0" step="1" inputmode="numeric" value="10000" aria-describedby="insuranceFeeError">
+          <p id="insuranceFeeError" class="field-error"></p>
+        </div>
+        <label for="registrationFee">領牌費（新臺幣）</label>
+        <div class="field-control">
+          <input id="registrationFee" name="registrationFee" type="number" min="0" step="1" inputmode="numeric" value="2500" aria-describedby="registrationFeeError">
+          <p id="registrationFeeError" class="field-error"></p>
+        </div>
+        <label for="otherFee">其他必要費用（新臺幣）</label>
+        <div class="field-control">
+          <input id="otherFee" name="otherFee" type="number" min="0" step="1" inputmode="numeric" value="0" aria-describedby="otherFeeError">
+          <p id="otherFeeError" class="field-error"></p>
+        </div>
+        <label for="extraAccessoryFee">額外配件預算（新臺幣）</label>
+        <div class="field-control">
+          <input id="extraAccessoryFee" name="extraAccessoryFee" type="number" min="0" step="1" inputmode="numeric" value="0" aria-describedby="extraAccessoryFeeError">
+          <p id="extraAccessoryFeeError" class="field-error"></p>
+        </div>
+      </fieldset>
+      <fieldset class="calculator-budget-inputs">
+        <legend>可用預算與頭期款</legend>
+        <label for="availableBudget">可用購車預算（新臺幣）</label>
+        <div class="field-control">
+          <input id="availableBudget" name="availableBudget" type="number" min="0" step="1" inputmode="numeric" value="300000" aria-describedby="availableBudgetError">
+          <p id="availableBudgetError" class="field-error"></p>
+        </div>
+        <label for="downPayment">頭期款（新臺幣）</label>
+        <div class="field-control">
+          <input id="downPayment" name="downPayment" type="number" min="0" step="1" inputmode="numeric" value="30000" aria-describedby="downPaymentError">
+          <p id="downPaymentError" class="field-error"></p>
+        </div>
+      </fieldset>
+      <fieldset class="calculator-loan-inputs">
+        <legend>分期付款條件</legend>
+        <label for="interestRate">年利率示範值（%）</label>
+        <div class="field-control">
+          <input id="interestRate" name="interestRate" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="3.5" aria-describedby="interestRateError">
+          <p id="interestRateError" class="field-error"></p>
+        </div>
+        <label for="installmentTerm">貸款年限</label>
+        <div class="field-control">
+          <select id="installmentTerm" name="installmentTerm" aria-describedby="installmentTermError">
+            <option value="1">1 年（12 期）</option>
+            <option value="2">2 年（24 期）</option>
+            <option value="3" selected>3 年（36 期）</option>
+            <option value="4">4 年（48 期）</option>
+            <option value="5">5 年（60 期）</option>
+          </select>
+          <p id="installmentTermError" class="field-error"></p>
+        </div>
+      </fieldset>
+      <section class="calculator-results" aria-labelledby="calculationResultsTitle">
+        <h2 id="calculationResultsTitle">費用與貸款明細</h2>
+        <dl class="calculation-results">
+          <div><dt>車款基本價格</dt><dd id="vehiclePrice">—</dd></div>
+          <div><dt>客製配件小計</dt><dd id="accessoryPrice">—</dd></div>
+          <div><dt>額外配件預算</dt><dd id="extraAccessoryFeeLine">—</dd></div>
+          <div><dt>保險費</dt><dd id="insuranceFeeLine">—</dd></div>
+          <div><dt>領牌費</dt><dd id="registrationFeeLine">—</dd></div>
+          <div><dt>其他必要費用</dt><dd id="otherFeeLine">—</dd></div>
+          <div><dt>額外費用小計</dt><dd id="feesSubtotal">—</dd></div>
+          <div class="calculator-total"><dt>購車總預算</dt><dd id="totalBudget" aria-live="polite">—</dd></div>
+          <div><dt>頭期款</dt><dd id="downPaymentSummary">依輸入金額</dd></div>
+          <div><dt>預計貸款金額</dt><dd id="loanAmount" aria-live="polite">—</dd></div>
+          <div><dt>貸款期數</dt><dd id="installmentCount">—</dd></div>
+          <div><dt>估算每月付款</dt><dd id="monthlyPayment" aria-live="polite">—</dd></div>
+          <div><dt>總還款金額</dt><dd id="totalPayment">—</dd></div>
+          <div><dt>利息總額</dt><dd id="totalInterest">—</dd></div>
+        </dl>
+        <p id="projectedMonthlyOutflow" class="status-message" aria-live="polite"></p>
+      </section>
+      <section id="budgetAnalysis" class="budget-analysis" aria-labelledby="budgetAnalysisTitle">
+        <h2 id="budgetAnalysisTitle">預算結果分析</h2>
+        <p id="budgetStatus" aria-live="polite">計算中</p>
+        <p id="budgetDifference"></p>
+        <p>可用預算：<span id="availableBudgetSummary">依輸入金額</span></p>
+      </section>
+      <div class="form-actions calculator-actions">
+        <button type="button" id="resetCalculator" class="button-secondary">重新試算（保留車款）</button>
+        <button type="button" id="clearCustomQuote" class="button-secondary" hidden>清除客製資料，改用預設車款</button>
+        <button type="button" id="copyBudget" class="button-secondary">複製預算明細</button>
+        <button type="button" id="printBudget">列印預算明細</button>
+      </div>
+      <label class="visually-hidden" for="budgetCopyFallback">手動複製預算明細</label>
+      <textarea id="budgetCopyFallback" class="copy-fallback" readonly hidden></textarea>
+    </form>
+    <p id="calculatorStatus" class="status-message" role="status" aria-live="polite"></p>
+    <article class="disclaimer">
+      <h2>試算免責說明</h2>
+      <p>本試算僅供購車預算參考，實際貸款條件、利率、手續費及核貸結果依金融機構規定為準。保險、領牌及其他費用均為示範估算，實際金額以車商、保險公司及相關主管機關公告為準。</p>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <section class="footer-about" aria-labelledby="footerBrandTitle"><h2 id="footerBrandTitle">SPEED RIDER 狂飆機車販賣</h2><p>陪伴每位騎士探索道路，以適合你的車款開啟不平凡旅程。</p></section>
+    <nav class="footer-navigation" aria-label="快速導覽"><h2>快速導覽</h2><ul><li><a href="motorcycles.html">所有車款</a></li><li><a href="comparison.html">車款比較</a></li><li><a href="configurator.html">客製選車</a></li><li><a href="calculator.html">購車試算</a></li><li><a href="test-ride.html">預約試乘</a></li><li><a href="about.html#rider-garage">RIDER GARAGE</a></li></ul></nav>
+    <section class="footer-contact" aria-labelledby="footerContactTitle"><h2 id="footerContactTitle">聯絡資訊</h2><address>服務專線：<a href="tel:+886-2-2345-6789">02-2345-6789</a><br>電子郵件：<a href="mailto:service@speedrider.example">service@speedrider.example</a></address></section>
+    <nav class="footer-social" aria-label="社群連結"><h2>追蹤我們</h2><ul><li><a href="https://www.facebook.com/" aria-label="Facebook（另開新分頁）">Facebook</a></li><li><a href="https://www.instagram.com/" aria-label="Instagram（另開新分頁）">Instagram</a></li></ul></nav>
+    <p class="copyright"><small>&copy; 2026 SPEED RIDER 狂飆機車販賣。保留一切權利。</small></p>
+  </footer>
+</body>
+</html>

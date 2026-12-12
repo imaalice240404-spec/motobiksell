@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="選擇 SPEED RIDER 車型、車色與配件，規劃專屬客製車款。">
+  <title>客製選車｜SPEED RIDER 狂飆機車販賣</title>
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/pages.css"><link rel="stylesheet" href="css/responsive.css"><link rel="stylesheet" href="css/animations.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div id="readingProgress" class="reading-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="SPEED RIDER 狂飆機車販賣首頁"><span class="brand-logo" aria-hidden="true">SR</span><span class="brand-name">SPEED RIDER<span>狂飆機車販賣</span></span></a>
+    <button id="menuToggle" class="menu-toggle" type="button" aria-controls="primaryNavigation" aria-expanded="false" aria-label="開啟或關閉主選單"><span>主選單</span></button>
+    <nav id="primaryNavigation" class="primary-navigation" aria-label="主要導覽"><ul><li><a href="index.html">首頁</a></li><li><a href="motorcycles.html">所有車款</a></li><li><a href="motorcycle-detail.html">車款介紹</a></li><li><a href="comparison.html">車款比較</a></li><li><a href="configurator.html" aria-current="page">客製選車</a></li><li><a href="calculator.html">購車試算</a></li><li><a href="test-ride.html">預約試乘</a></li><li><a href="about.html">品牌資訊</a></li><li><a href="about.html#rider-garage">RIDER GARAGE</a></li></ul></nav>
+  </header>
+  <main id="mainContent">
+    <section class="page-intro" aria-labelledby="pageTitle"><h1 id="pageTitle">打造你的專屬車款</h1><p>從示範車款、車色與相容配件中規劃組合，價格僅供預算參考，並非正式訂單或報價。</p></section>
+    <form id="motorcycleConfigurator" action="configurator.html" method="get" novalidate>
+      <section class="configurator-model" aria-labelledby="modelChoiceTitle">
+        <h2 id="modelChoiceTitle">選擇車款</h2>
+        <label for="modelSelector">車款型號</label>
+        <select id="modelSelector" name="model"></select>
+        <p id="modelSpecs" class="model-spec-summary" aria-live="polite"></p>
+        <p class="demo-disclaimer">車款價格與規格為示範資料，非品牌官方售價或規格。</p>
+      </section>
+      <section class="configurator-colors" aria-labelledby="colorChoiceTitle">
+        <h2 id="colorChoiceTitle">車身顏色</h2>
+        <fieldset>
+          <legend>選擇車色</legend>
+          <div id="bodyColorOptions" class="body-color-options"></div>
+        </fieldset>
+        <p id="selectedBodyColor" role="status" aria-live="polite"></p>
+        <p class="form-hint">目前使用車款圖片佔位素材；沒有對應車色照片時不會假稱為實車預覽。</p>
+      </section>
+      <section class="configurator-accessories" aria-labelledby="accessoryTitle">
+        <h2 id="accessoryTitle">配件與改裝項目</h2>
+        <p>配件價格為示範估算；實際適用性及安裝方式請向門市確認。</p>
+        <div id="accessoryCategoryFilters" class="accessory-category-filters" role="group" aria-label="配件分類">
+          <button type="button" class="button-secondary" data-accessory-category="all" aria-pressed="true">全部配件</button>
+          <button type="button" class="button-secondary" data-accessory-category="appearance" aria-pressed="false">外觀配件</button>
+          <button type="button" class="button-secondary" data-accessory-category="comfort" aria-pressed="false">舒適配件</button>
+          <button type="button" class="button-secondary" data-accessory-category="function" aria-pressed="false">功能配件</button>
+        </div>
+        <div id="accessoryOptions" class="accessory-grid"></div>
+      </section>
+      <section class="configurator-preview" aria-labelledby="previewTitle">
+        <h2 id="previewTitle">車輛圖片預覽</h2>
+        <figure>
+          <img id="configuredMotorcycleImage" src="images/motorcycles/street-150.jpg" alt="街跑 150 示範車款照片">
+          <figcaption>車色與配件圖片為佔位示意；未提供正式素材的項目不會套用虛構照片。</figcaption>
+        </figure>
+      </section>
+      <section class="configurator-summary" aria-labelledby="priceSummaryTitle">
+        <h2 id="priceSummaryTitle">客製選購摘要</h2>
+        <article class="configuration-summary">
+          <h3 id="summaryModel">目前車款</h3>
+          <p>目前車色：<span id="summaryColor">—</span></p>
+          <h4>已選配件</h4>
+          <ul id="accessoryList"><li>尚未選擇配件</li></ul>
+          <dl>
+            <div><dt>車款基本價格</dt><dd id="basePrice">—</dd></div>
+            <div><dt>配件價格小計</dt><dd id="accessoryPrice">—</dd></div>
+            <div><dt>其他客製項目</dt><dd id="customItemPrice">—</dd></div>
+            <div><dt>客製總價</dt><dd id="totalPrice" aria-live="polite">—</dd></div>
+          </dl>
+        </article>
+        <p class="demo-disclaimer">所有價格均為示範估算，不代表正式報價或購買承諾。</p>
+      </section>
+      <div class="form-actions configurator-actions">
+        <button type="button" id="resetConfigurator" class="button-secondary">重新設定</button>
+        <button type="button" id="configCompareButton" aria-pressed="false">加入車款比較</button>
+        <button type="button" id="copyConfiguration" class="button-secondary">複製客製摘要</button>
+        <a class="button button-secondary" href="test-ride.html">預約試乘</a>
+        <a id="calculatorLink" class="button" href="calculator.html">購車預算試算</a>
+      </div>
+      <label class="visually-hidden" for="configurationCopyFallback">手動複製客製摘要</label>
+      <textarea id="configurationCopyFallback" class="copy-fallback" readonly hidden></textarea>
+    </form>
+    <p id="configuratorStatus" class="status-message" role="status" aria-live="polite"></p>
+  </main>
+  <footer class="site-footer">
+    <section class="footer-about" aria-labelledby="footerBrandTitle"><h2 id="footerBrandTitle">SPEED RIDER 狂飆機車販賣</h2><p>陪伴每位騎士探索道路，以適合你的車款開啟不平凡旅程。</p></section>
+    <nav class="footer-navigation" aria-label="快速導覽"><h2>快速導覽</h2><ul><li><a href="motorcycles.html">所有車款</a></li><li><a href="comparison.html">車款比較</a></li><li><a href="configurator.html">客製選車</a></li><li><a href="calculator.html">購車試算</a></li><li><a href="test-ride.html">預約試乘</a></li><li><a href="about.html#rider-garage">RIDER GARAGE</a></li></ul></nav>
+    <section class="footer-contact" aria-labelledby="footerContactTitle"><h2 id="footerContactTitle">聯絡資訊</h2><address>服務專線：<a href="tel:+886-2-2345-6789">02-2345-6789</a><br>電子郵件：<a href="mailto:service@speedrider.example">service@speedrider.example</a></address></section>
+    <nav class="footer-social" aria-label="社群連結"><h2>追蹤我們</h2><ul><li><a href="https://www.facebook.com/" aria-label="Facebook（另開新分頁）">Facebook</a></li><li><a href="https://www.instagram.com/" aria-label="Instagram（另開新分頁）">Instagram</a></li></ul></nav>
+    <p class="copyright"><small>&copy; 2026 SPEED RIDER 狂飆機車販賣。保留一切權利。</small></p>
+  </footer>
+</body>
+</html>

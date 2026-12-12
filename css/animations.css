@@ -1,0 +1,247 @@
+/* Motion and interaction states */
+@keyframes hero-title-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-image-drift {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.055);
+  }
+}
+
+@keyframes progress-shimmer {
+  from {
+    opacity: 0.65;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.hero.is-animating .hero-content h1 {
+  animation: hero-title-in 700ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.hero.is-animating .hero-content > p:not(.eyebrow) {
+  animation: hero-copy-in 700ms 140ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.hero.is-animating .hero-content .button {
+  animation: hero-copy-in 600ms 260ms ease both;
+}
+
+.hero.is-animating .hero-content .button + .button {
+  animation-delay: 380ms;
+}
+
+.hero.is-animating .hero-image {
+  animation: hero-image-drift 12s ease-in-out alternate infinite;
+}
+
+/* Scroll reveals are enabled only after JavaScript successfully observes them. */
+.reveal,
+.reveal-up,
+.reveal-left,
+.reveal-right {
+  transition:
+    opacity 650ms ease var(--reveal-delay, 0ms),
+    transform 650ms cubic-bezier(0.2, 0.75, 0.25, 1) var(--reveal-delay, 0ms);
+}
+
+.reveal-up {
+  transform: translateY(1.25rem);
+}
+
+.reveal-left {
+  transform: translateX(-1.25rem);
+}
+
+.reveal-right {
+  transform: translateX(1.25rem);
+}
+
+html.js-enabled .reveal:not(.is-visible):not(:focus-within),
+html.js-enabled .reveal-up:not(.is-visible):not(:focus-within),
+html.js-enabled .reveal-left:not(.is-visible):not(:focus-within),
+html.js-enabled .reveal-right:not(.is-visible):not(:focus-within) {
+  opacity: 0;
+}
+
+.reveal.is-visible,
+.reveal-up.is-visible,
+.reveal-left.is-visible,
+.reveal-right.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.motorcycle-card,
+.knowledge-card,
+.store-list article,
+.latest-events article,
+.brand-spirit article,
+.configuration-summary {
+  transition:
+    border-color var(--transition-base),
+    box-shadow var(--transition-base),
+    transform var(--transition-base),
+    background-color var(--transition-base);
+}
+
+.motorcycle-card:hover,
+.knowledge-card:hover,
+.store-list article:hover,
+.latest-events article:hover,
+.brand-spirit article:hover,
+.configuration-summary:hover {
+  border-color: rgb(215 25 32 / 58%);
+  box-shadow: var(--shadow-float);
+  transform: translateY(-4px);
+}
+
+.motorcycle-card img,
+.knowledge-card img,
+.product-gallery img {
+  transition: transform var(--transition-slow), filter var(--transition-base);
+}
+
+.motorcycle-card:hover img,
+.knowledge-card:hover img {
+  filter: contrast(1.04);
+  transform: scale(1.025);
+}
+
+.product-thumbnail {
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.product-thumbnail:hover {
+  border-color: var(--color-red);
+  transform: translateY(-2px);
+}
+
+.motorcycle-card-actions button[aria-pressed="true"],
+#detailCompareButton[aria-pressed="true"] {
+  border-color: var(--color-red);
+  background: rgb(215 25 32 / 16%);
+  color: var(--color-white);
+}
+
+.color-option,
+.accessory-option,
+.category-filter label {
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.color-option:has(input:checked),
+.accessory-option:has(input:checked),
+.category-filter label:has(input:checked) {
+  border-color: var(--color-red);
+  background: rgb(215 25 32 / 12%);
+  box-shadow: inset 0 0 0 1px var(--color-red);
+}
+
+.color-option:hover,
+.accessory-option:hover,
+.category-filter label:hover {
+  border-color: var(--color-red);
+}
+
+.primary-navigation a,
+.footer-navigation a,
+.footer-social a {
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.animate-fade-in {
+  animation: hero-copy-in 650ms ease both;
+}
+
+.animate-slide-up {
+  animation: hero-title-in 650ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.animate-delay-1 {
+  animation-delay: 120ms;
+}
+
+.animate-delay-2 {
+  animation-delay: 240ms;
+}
+
+.animate-delay-3 {
+  animation-delay: 360ms;
+}
+
+.is-loading::after,
+[aria-busy="true"]::after {
+  display: inline-block;
+  width: 0.65em;
+  height: 0.65em;
+  margin-left: 0.5em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: progress-shimmer 700ms linear infinite alternate;
+  content: "";
+}
+
+@media (hover: none) {
+  .motorcycle-card:hover,
+  .knowledge-card:hover,
+  .store-list article:hover,
+  .latest-events article:hover,
+  .brand-spirit article:hover,
+  .configuration-summary:hover {
+    box-shadow: var(--shadow-card);
+    transform: none;
+  }
+
+  .motorcycle-card:hover img,
+  .knowledge-card:hover img,
+  .product-thumbnail:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="瀏覽 SPEED RIDER 全系列機車，依品牌、車種、排氣量及預算尋找適合車款。">
+  <title>所有車款｜SPEED RIDER 狂飆機車販賣</title>
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/pages.css"><link rel="stylesheet" href="css/responsive.css"><link rel="stylesheet" href="css/animations.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div id="readingProgress" class="reading-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="SPEED RIDER 狂飆機車販賣首頁"><span class="brand-logo" aria-hidden="true">SR</span><span class="brand-name">SPEED RIDER<span>狂飆機車販賣</span></span></a>
+    <button id="menuToggle" class="menu-toggle" type="button" aria-controls="primaryNavigation" aria-expanded="false" aria-label="開啟或關閉主選單"><span>主選單</span></button>
+    <nav id="primaryNavigation" class="primary-navigation" aria-label="主要導覽"><ul>
+      <li><a href="index.html">首頁</a></li><li><a href="motorcycles.html" aria-current="page">所有車款</a></li><li><a href="motorcycle-detail.html">車款介紹</a></li><li><a href="comparison.html">車款比較</a></li><li><a href="configurator.html">客製選車</a></li><li><a href="calculator.html">購車試算</a></li><li><a href="test-ride.html">預約試乘</a></li><li><a href="about.html">品牌資訊</a></li><li><a href="about.html#rider-garage">RIDER GARAGE</a></li>
+    </ul></nav>
+  </header>
+  <main id="mainContent">
+    <section class="page-intro" aria-labelledby="pageTitle"><h1 id="pageTitle">找到你的理想車款</h1><p>依照騎乘需求、預算與風格探索 SPEED RIDER 車系。</p></section>
+    <section class="motorcycle-catalog" aria-labelledby="catalogTitle">
+      <h2 id="catalogTitle">車款搜尋與篩選</h2>
+      <form id="motorcycleSearch" action="motorcycles.html" method="get">
+        <fieldset><legend>搜尋車款</legend>
+          <label for="modelKeyword">車款名稱、品牌或分類關鍵字</label><input id="modelKeyword" name="q" type="search" placeholder="例如：街跑、Sport、SPEED RIDER">
+          <button id="clearKeyword" type="button" class="button button-secondary" aria-label="清除搜尋關鍵字">清除搜尋</button>
+          <button type="submit">搜尋車款</button>
+        </fieldset>
+        <fieldset><legend>品牌篩選</legend><label for="brandFilter">品牌</label><select id="brandFilter" name="brand"><option value="">所有品牌</option></select></fieldset>
+        <fieldset class="category-filter"><legend>車種分類</legend>
+          <label for="categorySport"><input id="categorySport" type="checkbox" name="category" value="sport">仿賽 Sport</label><label for="categoryNaked"><input id="categoryNaked" type="checkbox" name="category" value="naked">街車 Naked</label><label for="categoryTouring"><input id="categoryTouring" type="checkbox" name="category" value="touring">跑旅 Touring</label><label for="categoryScooter"><input id="categoryScooter" type="checkbox" name="category" value="scooter">速克達 Scooter</label>
+        </fieldset>
+        <fieldset><legend>排氣量篩選</legend><label for="displacementFilter">排氣量</label><select id="displacementFilter" name="displacement"><option value="">所有排氣量</option><option value="under150">150 c.c. 以下</option><option value="151-250">151–250 c.c.</option><option value="over250">251 c.c. 以上</option></select></fieldset>
+        <fieldset><legend>價格範圍</legend><label for="priceRange">售價區間</label><select id="priceRange" name="price"><option value="">不限價格</option><option value="under-500000">50 萬以下</option><option value="500000-1000000">50 萬～未滿 100 萬</option><option value="1000000-1500000">100 萬～未滿 150 萬</option><option value="over-1500000">150 萬以上</option></select></fieldset>
+        <fieldset><legend>排序選項</legend><label for="sortOrder">排序方式</label><select id="sortOrder" name="sort"><option value="recommended">預設排序</option><option value="price-low">價格由低至高</option><option value="price-high">價格由高至低</option><option value="displacement-low">排氣量由低至高</option><option value="displacement-high">排氣量由高至低</option></select></fieldset>
+        <button id="clearFilters" type="button" class="button button-secondary">清除全部條件</button>
+      </form>
+      <p id="catalogStatus" class="status-message" role="status" aria-live="polite" aria-atomic="true">正在載入車款資料…</p>
+      <p id="catalogActionStatus" class="status-message" aria-live="polite" aria-atomic="true"></p>
+      <p id="catalogError" class="error-message" role="alert" hidden>車款資料目前無法載入，請稍後再試。</p>
+      <p id="catalogEmpty" class="empty-state" role="status" hidden>沒有符合條件的車款，請調整關鍵字或篩選條件。</p>
+      <div id="motorcycleList" class="motorcycle-list" aria-label="車款列表">
+        <article class="motorcycle-card">
+          <a href="motorcycle-detail.html?id=street-150"><img src="images/motorcycles/street-150.jpg" alt="街跑 150 示範車款照片"></a><h3><a href="motorcycle-detail.html?id=street-150">街跑 150</a></h3><p>車種：街車 Naked</p><p>排氣量：149 c.c.</p><p>售價：NT$ 98,000（示範售價）</p><a href="motorcycle-detail.html?id=street-150">查看詳細資訊</a><button type="button" data-compare-id="street-150">加入比較</button>
+        </article>
+        <article class="motorcycle-card">
+          <a href="motorcycle-detail.html?id=adventure-300"><img src="images/motorcycles/adventure-300.jpg" alt="探險 300 示範車款照片"></a><h3><a href="motorcycle-detail.html?id=adventure-300">探險 300</a></h3><p>車種：跑旅 Touring</p><p>排氣量：292 c.c.</p><p>售價：NT$ 228,000（示範售價）</p><a href="motorcycle-detail.html?id=adventure-300">查看詳細資訊</a><button type="button" data-compare-id="adventure-300">加入比較</button>
+        </article>
+        <article class="motorcycle-card">
+          <a href="motorcycle-detail.html?id=classic-250"><img src="images/motorcycles/classic-250.jpg" alt="經典 250 示範車款照片"></a><h3><a href="motorcycle-detail.html?id=classic-250">經典 250</a></h3><p>車種：街車 Naked</p><p>排氣量：249 c.c.</p><p>售價：NT$ 168,000（示範售價）</p><a href="motorcycle-detail.html?id=classic-250">查看詳細資訊</a><button type="button" data-compare-id="classic-250">加入比較</button>
+        </article>
+      </div>
+    </section>
+    <section aria-labelledby="catalogKnowledgeTitle"><h2 id="catalogKnowledgeTitle">選車知識入口</h2><article><h3>依照需求挑選排氣量</h3><p>先了解常見車種與機車結構，再比較適合自己的車款。</p><a href="about.html#rider-garage">閱讀 RIDER GARAGE 選車知識</a></article></section>
+  </main>
+  <footer class="site-footer">
+    <section class="footer-about" aria-labelledby="footerBrandTitle"><h2 id="footerBrandTitle">SPEED RIDER 狂飆機車販賣</h2><p>陪伴每位騎士探索道路，以適合你的車款開啟不平凡旅程。</p></section>
+    <nav class="footer-navigation" aria-label="快速導覽"><h2>快速導覽</h2><ul><li><a href="motorcycles.html">所有車款</a></li><li><a href="comparison.html">車款比較</a></li><li><a href="configurator.html">客製選車</a></li><li><a href="calculator.html">購車試算</a></li><li><a href="test-ride.html">預約試乘</a></li><li><a href="about.html#rider-garage">RIDER GARAGE</a></li></ul></nav>
+    <section class="footer-contact" aria-labelledby="footerContactTitle"><h2 id="footerContactTitle">聯絡資訊</h2><address>服務專線：<a href="tel:+886-2-2345-6789">02-2345-6789</a><br>電子郵件：<a href="mailto:service@speedrider.example">service@speedrider.example</a></address></section>
+    <nav class="footer-social" aria-label="社群連結"><h2>追蹤我們</h2><ul><li><a href="https://www.facebook.com/" aria-label="Facebook（另開新分頁）">Facebook</a></li><li><a href="https://www.instagram.com/" aria-label="Instagram（另開新分頁）">Instagram</a></li></ul></nav>
+    <p class="copyright"><small>&copy; 2026 SPEED RIDER 狂飆機車販賣。保留一切權利。</small></p>
+  </footer>
+</body>
+</html>

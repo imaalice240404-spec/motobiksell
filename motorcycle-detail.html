@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="查看 SPEED RIDER 街跑 150 車款介紹、規格、配備與預約試乘資訊。">
+  <title>街跑 150 車款介紹｜SPEED RIDER 狂飆機車販賣</title>
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/pages.css"><link rel="stylesheet" href="css/responsive.css"><link rel="stylesheet" href="css/animations.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div id="readingProgress" class="reading-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="SPEED RIDER 狂飆機車販賣首頁"><span class="brand-logo" aria-hidden="true">SR</span><span class="brand-name">SPEED RIDER<span>狂飆機車販賣</span></span></a>
+    <button id="menuToggle" class="menu-toggle" type="button" aria-controls="primaryNavigation" aria-expanded="false" aria-label="開啟或關閉主選單"><span>主選單</span></button>
+    <nav id="primaryNavigation" class="primary-navigation" aria-label="主要導覽"><ul><li><a href="index.html">首頁</a></li><li><a href="motorcycles.html">所有車款</a></li><li><a href="motorcycle-detail.html" aria-current="page">車款介紹</a></li><li><a href="comparison.html">車款比較</a></li><li><a href="configurator.html">客製選車</a></li><li><a href="calculator.html">購車試算</a></li><li><a href="test-ride.html">預約試乘</a></li><li><a href="about.html">品牌資訊</a></li><li><a href="about.html#rider-garage">RIDER GARAGE</a></li></ul></nav>
+  </header>
+  <main id="mainContent">
+    <nav class="breadcrumbs" aria-label="麵包屑導覽"><ol><li><a href="index.html">首頁</a></li><li><a href="motorcycles.html">所有車款</a></li><li id="breadcrumbModel" aria-current="page">街跑 150</li></ol></nav>
+    <section id="productDetail" class="product-detail" aria-labelledby="modelName">
+      <div class="product-gallery">
+        <div class="product-image-stage">
+          <img id="productMainImage" class="product-main-image" src="images/motorcycles/street-150.jpg" alt="街跑 150 示範車款照片">
+          <div class="gallery-controls">
+            <button id="previousImage" type="button" class="gallery-control" aria-label="顯示上一張車款圖片">上一張</button>
+            <button id="nextImage" type="button" class="gallery-control" aria-label="顯示下一張車款圖片">下一張</button>
+          </div>
+        </div>
+        <p id="galleryPosition" class="gallery-position" role="status" aria-live="polite">圖片 1 / 1</p>
+        <div id="productThumbnails" class="product-thumbnails" role="group" aria-label="選擇車款圖片"></div>
+      </div>
+      <div class="product-summary">
+        <p id="modelMeta" class="eyebrow">SPEED RIDER · 街車 Naked · 149 c.c.</p>
+        <h1 id="modelName">街跑 150</h1>
+        <p id="modelPrice" class="product-price">NT$ 98,000（示範售價）</p>
+        <p id="productDescription">車款介紹載入中。</p>
+        <p class="demo-disclaimer">本頁售價與規格皆為示範資料，不代表官方售價或真實規格。</p>
+        <h2>主要特色</h2>
+        <ul id="productFeatures"><li>車款特色載入中。</li></ul>
+        <fieldset class="body-color-fieldset"><legend>選擇車身顏色</legend>
+          <div id="bodyColorOptions" class="body-color-options"></div>
+          <p id="selectedBodyColor" role="status" aria-live="polite">目前顏色：競速紅</p>
+        </fieldset>
+        <div class="product-actions">
+          <a class="button button-secondary" href="motorcycles.html">返回車款列表</a>
+          <button id="detailCompareButton" type="button" data-compare-id="street-150" aria-pressed="false">加入比較</button>
+          <a class="button" href="test-ride.html">預約試乘</a>
+        </div>
+        <p id="detailCompareStatus" class="status-message" aria-live="polite" aria-atomic="true"></p>
+      </div>
+    </section>
+    <section id="modelNotFound" class="error-message" aria-labelledby="modelNotFoundTitle" hidden>
+      <h1 id="modelNotFoundTitle">找不到這款車</h1>
+      <p id="modelNotFoundMessage">請返回車款列表重新選擇。</p>
+      <a class="button" href="motorcycles.html">返回車款列表</a>
+    </section>
+    <section id="detailSpecifications" class="specifications" aria-labelledby="specificationsTitle">
+      <h2 id="specificationsTitle">車款規格與配備</h2>
+      <dl id="specificationsList">
+        <div><dt>品牌</dt><dd>SPEED RIDER</dd></div>
+        <div><dt>車型分類</dt><dd>街車 Naked</dd></div>
+        <div><dt>引擎規格</dt><dd>單缸四行程，149 c.c.（規格資訊以實際販售車輛為準）</dd></div>
+        <div><dt>最大馬力</dt><dd>13.4 hp</dd></div>
+        <div><dt>最大扭力</dt><dd>13.2 Nm</dd></div>
+        <div><dt>車重</dt><dd>138 kg</dd></div>
+        <div><dt>座高</dt><dd>790 mm</dd></div>
+        <div><dt>引擎形式</dt><dd>單缸四行程、風冷</dd></div>
+        <div><dt>傳動方式</dt><dd>五速鏈條傳動</dd></div>
+        <div><dt>煞車系統</dt><dd>前碟煞、後鼓煞</dd></div>
+        <div><dt>ABS</dt><dd>無</dd></div>
+      </dl>
+    </section>
+    <section id="relatedKnowledge" aria-labelledby="relatedKnowledgeTitle"><h2 id="relatedKnowledgeTitle">相關知識介紹</h2><article class="knowledge-card"><h3>街車的動力與制動</h3><p>認識引擎輸出與煞車系統，了解它們如何影響日常騎乘感受。</p><a href="about.html#rider-garage">前往 RIDER GARAGE</a></article></section>
+  </main>
+  <footer class="site-footer">
+    <section class="footer-about" aria-labelledby="footerBrandTitle"><h2 id="footerBrandTitle">SPEED RIDER 狂飆機車販賣</h2><p>陪伴每位騎士探索道路，以適合你的車款開啟不平凡旅程。</p></section>
+    <nav class="footer-navigation" aria-label="快速導覽"><h2>快速導覽</h2><ul><li><a href="motorcycles.html">所有車款</a></li><li><a href="comparison.html">車款比較</a></li><li><a href="configurator.html">客製選車</a></li><li><a href="calculator.html">購車試算</a></li><li><a href="test-ride.html">預約試乘</a></li><li><a href="about.html#rider-garage">RIDER GARAGE</a></li></ul></nav>
+    <section class="footer-contact" aria-labelledby="footerContactTitle"><h2 id="footerContactTitle">聯絡資訊</h2><address>服務專線：<a href="tel:+886-2-2345-6789">02-2345-6789</a><br>電子郵件：<a href="mailto:service@speedrider.example">service@speedrider.example</a></address></section>
+    <nav class="footer-social" aria-label="社群連結"><h2>追蹤我們</h2><ul><li><a href="https://www.facebook.com/" aria-label="Facebook（另開新分頁）">Facebook</a></li><li><a href="https://www.instagram.com/" aria-label="Instagram（另開新分頁）">Instagram</a></li></ul></nav>
+    <p class="copyright"><small>&copy; 2026 SPEED RIDER 狂飆機車販賣。保留一切權利。</small></p>
+  </footer>
+</body>
+</html>

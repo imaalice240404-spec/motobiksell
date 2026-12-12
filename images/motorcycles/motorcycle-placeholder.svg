@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title description">
+  <title id="title">車款圖片佔位素材</title>
+  <desc id="description">深色競速風格車款影像佔位圖，正式車款圖片待提供。</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a2d32"/>
+      <stop offset=".62" stop-color="#1b1d20"/>
+      <stop offset="1" stop-color="#111214"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e02a31"/>
+      <stop offset="1" stop-color="#8f1018"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#background)"/>
+  <path d="M0 595h1200" stroke="#8b9098" stroke-opacity=".28" stroke-width="2"/>
+  <path d="M0 600h1200v150H0z" fill="#111214" opacity=".55"/>
+  <path d="M785 0h8L410 750h-8zM1065 0h8L690 750h-8z" fill="#d71920" opacity=".13"/>
+  <g transform="translate(165 125)">
+    <circle cx="175" cy="405" r="88" fill="#111214" stroke="#8b9098" stroke-width="11"/>
+    <circle cx="175" cy="405" r="23" fill="#8b9098"/>
+    <circle cx="680" cy="405" r="88" fill="#111214" stroke="#8b9098" stroke-width="11"/>
+    <circle cx="680" cy="405" r="23" fill="#8b9098"/>
+    <path d="m175 405 139-153 134 153H175l135-105h230l140 105M314 252l65-58 126 7 72 51-45 38H350z" fill="none" stroke="#c5c8cc" stroke-linecap="round" stroke-linejoin="round" stroke-width="14"/>
+    <path d="m319 240 60-52 124 7 62 47-39 36H347z" fill="url(#body)" stroke="#f2f2f0" stroke-opacity=".3" stroke-width="5"/>
+    <path d="m477 195 31-62 77-18 28 15-44 21-16 53M340 239l-36-41h73l27 38M560 238l117 6 55 54" fill="#1b1d20" stroke="#8b9098" stroke-linejoin="round" stroke-width="10"/>
+    <path d="m382 186 63-48 63 8 26 37-77-5-39 28z" fill="#d71920"/>
+  </g>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <text x="600" y="690" fill="#f2f2f0" font-size="23" font-weight="700" letter-spacing="5">MOTORCYCLE IMAGE PLACEHOLDER</text>
+    <text x="600" y="721" fill="#8b9098" font-size="16">正式車款圖片待提供</text>
+  </g>
+</svg>

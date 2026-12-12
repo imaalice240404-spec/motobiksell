@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="認識 SPEED RIDER 品牌故事、門市與聯絡方式，並探索 RIDER GARAGE 機車知識中心。">
+  <title>品牌資訊與 RIDER GARAGE｜SPEED RIDER 狂飆機車販賣</title>
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/pages.css"><link rel="stylesheet" href="css/responsive.css"><link rel="stylesheet" href="css/animations.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div id="readingProgress" class="reading-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="SPEED RIDER 狂飆機車販賣首頁"><span class="brand-logo" aria-hidden="true">SR</span><span class="brand-name">SPEED RIDER<span>狂飆機車販賣</span></span></a>
+    <button id="menuToggle" class="menu-toggle" type="button" aria-controls="primaryNavigation" aria-expanded="false" aria-label="開啟或關閉主選單"><span>主選單</span></button>
+    <nav id="primaryNavigation" class="primary-navigation" aria-label="主要導覽"><ul><li><a href="index.html">首頁</a></li><li><a href="motorcycles.html">所有車款</a></li><li><a href="motorcycle-detail.html">車款介紹</a></li><li><a href="comparison.html">車款比較</a></li><li><a href="configurator.html">客製選車</a></li><li><a href="calculator.html">購車試算</a></li><li><a href="test-ride.html">預約試乘</a></li><li><a href="about.html" aria-current="page">品牌資訊</a></li><li><a href="about.html#rider-garage">RIDER GARAGE</a></li></ul></nav>
+  </header>
+  <main id="mainContent">
+    <section class="page-intro" aria-labelledby="pageTitle"><h1 id="pageTitle">品牌資訊</h1><p>認識 SPEED RIDER，與我們一起探索騎乘生活。</p></section>
+    <section aria-labelledby="brandStoryTitle"><h2 id="brandStoryTitle">品牌故事</h2><article><h3>從熱愛騎乘開始</h3><p>SPEED RIDER 狂飆機車販賣以騎士需求為出發點，致力於提供清楚的車款資訊、友善的選購體驗與可靠的售後服務。</p></article></section>
+    <section aria-labelledby="brandValuesTitle"><h2 id="brandValuesTitle">品牌理念</h2><article><h3>專業、安心、自由</h3><p>以專業資訊協助選車，以安心服務陪伴用車，讓每位騎士都能自在探索自己的道路。</p></article></section>
+    <section aria-labelledby="storesTitle"><h2 id="storesTitle">門市介紹</h2><div class="store-list"><article><h3>台北展示中心</h3><p>台北市服務據點｜建議預約後到店</p></article><article><h3>台中展示中心</h3><p>台中市服務據點｜建議預約後到店</p></article><article><h3>高雄展示中心</h3><p>高雄市服務據點｜建議預約後到店</p></article></div></section>
+    <section aria-labelledby="contactInfoTitle"><h2 id="contactInfoTitle">聯絡資訊</h2><address>服務專線：<a href="tel:+886-2-2345-6789">02-2345-6789</a><br>電子郵件：<a href="mailto:service@speedrider.example">service@speedrider.example</a></address></section>
+    <section aria-labelledby="faqTitle"><h2 id="faqTitle">常見問題 FAQ</h2><details><summary>如何預約試乘？</summary><p>請使用預約試乘表單選擇車款、門市與可配合時段，門市人員會再與你確認。</p></details><details><summary>車款售價與規格會變動嗎？</summary><p>售價、配備及規格可能依原廠公告調整，請以門市最新資訊為準。</p></details><details><summary>購車前可以先試算預算嗎？</summary><p>可以使用網站的購車試算頁面估算付款金額，實際貸款條件仍以金融機構核定為準。</p></details></section>
+    <section id="rider-garage" class="rider-garage garage-platform" aria-labelledby="garageTitle">
+      <div id="garageIndex" class="garage-index">
+        <section id="garageHero" class="garage-hero" aria-labelledby="garageTitle">
+          <p class="garage-eyebrow">SPEED RIDER KNOWLEDGE CENTER</p>
+          <h2 id="garageTitle">RIDER GARAGE</h2>
+          <p class="garage-tagline">RIDE SMART. RIDE SAFE. RIDE BEYOND.</p>
+          <p>從認識機車、正確保養，到安全騎乘，陪伴每一位騎士持續探索騎乘生活。</p>
+          <div class="garage-hero-actions">
+            <a class="button button-primary" href="#garageFeaturedTitle">閱讀精選文章</a>
+            <a class="button button-secondary" href="#garageSearchInput">搜尋知識文章</a>
+          </div>
+        </section>
+
+        <section id="garageFeatured" aria-labelledby="garageFeaturedTitle">
+          <h3 id="garageFeaturedTitle">編輯精選</h3>
+          <p>由 SPEED RIDER 編輯部整理的騎士入門、安全與裝備主題。</p>
+          <div id="garageFeaturedGrid" class="garage-article-grid garage-featured-grid"></div>
+        </section>
+
+        <section id="knowledgeContent" aria-labelledby="knowledgeCategoriesTitle">
+          <h3 id="knowledgeCategoriesTitle">探索知識分類</h3>
+          <p>選擇感興趣的主題，從基礎觀念開始閱讀。</p>
+          <div id="garageCategoryGrid" class="garage-category-grid"></div>
+        </section>
+
+        <section id="garageDiscovery" aria-labelledby="garageArticleSearchTitle">
+          <h3 id="garageArticleSearchTitle">騎士知識文章</h3>
+          <p>可依關鍵字、分類及標籤組合篩選；多個標籤採符合任一標籤（OR）邏輯。</p>
+          <form id="garageSearchForm" class="garage-search-form" role="search">
+            <label for="garageSearchInput">搜尋標題、摘要、分類、標籤或內文</label>
+            <div class="garage-search-controls">
+              <input id="garageSearchInput" name="q" type="search" autocomplete="off" placeholder="例如：雨天、輪胎、新手選車">
+              <button class="button button-primary" type="submit">搜尋文章</button>
+              <button id="garageClearSearch" class="button button-secondary" type="button" disabled>清除搜尋</button>
+            </div>
+          </form>
+          <div class="garage-filter-group">
+            <h4>文章分類</h4>
+            <div id="garageCategoryFilters" class="garage-filter-list" role="group" aria-label="依文章分類篩選"></div>
+          </div>
+          <div class="garage-filter-group">
+            <h4>文章標籤</h4>
+            <div id="garageTagFilters" class="garage-filter-list" role="group" aria-label="依文章標籤篩選"></div>
+          </div>
+          <div class="garage-sort-control">
+            <label for="garageSort">文章排序</label>
+            <select id="garageSort" name="sort">
+              <option value="newest">最新發布</option>
+              <option value="oldest">最早發布</option>
+              <option value="read-time">閱讀時間由短到長</option>
+              <option value="title">標題 A～Z</option>
+            </select>
+          </div>
+          <p id="garageResultsStatus" class="garage-results-status" role="status" aria-live="polite" aria-atomic="true"></p>
+          <div id="garageArticleGrid" class="garage-article-grid"></div>
+          <div id="garageEmptyState" class="garage-empty-state" hidden>
+            <h4>找不到符合條件的文章</h4>
+            <p>試試其他關鍵字，或取消部分分類與標籤條件。</p>
+          </div>
+        </section>
+
+        <section id="garageLatest" aria-labelledby="garageLatestTitle">
+          <h3 id="garageLatestTitle">最新文章</h3>
+          <p>依發布日期由新至舊排列。</p>
+          <div id="garageLatestGrid" class="garage-article-grid garage-latest-grid"></div>
+        </section>
+
+        <section aria-labelledby="garageStructureTitle">
+          <h3 id="garageStructureTitle">機車結構知識速查</h3>
+          <p>保留原有系統知識索引，並連結至同一份文章資料中的延伸閱讀。</p>
+          <div class="knowledge-categories">
+            <article id="engine-article" class="knowledge-category knowledge-card"><h4>引擎系統</h4><p>了解引擎動力、機油規格與依手冊安排保養的基本觀念。</p><a href="about.html?article=maintenance-oil#rider-garage">閱讀引擎保養文章</a></article>
+            <article id="transmission-article" class="knowledge-category knowledge-card"><h4>傳動系統</h4><p>認識鏈條或皮帶傳動的差異，並留意車款各自的保養方式。</p><a href="about.html?article=maintenance-chain-brakes#rider-garage">閱讀傳動與煞車文章</a></article>
+            <article id="suspension-article" class="knowledge-category knowledge-card"><h4>懸吊系統</h4><p>觀察漏油、異常聲響與操控變化，不自行拆解受力部件。</p><a href="about.html?article=maintenance-suspension#rider-garage">閱讀懸吊觀察文章</a></article>
+            <article id="chassis-article" class="knowledge-category knowledge-card"><h4>車體結構</h4><p>認識車架配置及碰撞後安排專業檢查的重要性。</p><a href="about.html?article=guide-chassis#rider-garage">閱讀車體結構文章</a></article>
+            <article id="electrical-article" class="knowledge-category knowledge-card"><h4>電裝系統</h4><p>留意電瓶啟動、照明與儀表警示，避免未確認的線路改裝。</p><a href="about.html?article=safety-electrical#rider-garage">閱讀電裝安全文章</a></article>
+            <article id="control-article" class="knowledge-category knowledge-card"><h4>機電控制</h4><p>了解電子輔助系統的使用條件、限制與警示訊息。</p><a href="about.html?article=guide-electronic-control#rider-garage">閱讀機電控制文章</a></article>
+            <article id="brake-article" class="knowledge-category knowledge-card"><h4>制動系統</h4><p>認識煞車異常徵兆；制動能力改變時應停止騎乘並檢查。</p><a href="about.html?article=maintenance-chain-brakes#rider-garage">閱讀煞車檢查文章</a></article>
+            <article id="tire-article" class="knowledge-category knowledge-card"><h4>輪胎系統</h4><p>依車主手冊確認胎壓，並留意胎面磨耗、裂痕與異物。</p><a href="about.html?article=maintenance-tires#rider-garage">閱讀輪胎保養文章</a></article>
+          </div>
+        </section>
+
+        <section aria-labelledby="modificationTitle">
+          <h3 id="modificationTitle">改裝知識</h3>
+          <ul class="modification-topics"><li>引擎改裝</li><li>傳動改裝</li><li>懸吊改裝</li><li>制動改裝</li><li>車體改裝</li><li>電裝改裝</li><li>排氣改裝</li><li>外觀改裝</li></ul>
+          <p>改裝前請確認法規、安全性、相容性及保固條款，並諮詢合格專業人員。</p>
+        </section>
+
+        <section aria-labelledby="mechanicalPrinciplesTitle">
+          <h3 id="mechanicalPrinciplesTitle">機械原理解說</h3>
+          <article class="knowledge-card"><h4>從動力到路面</h4><p>引擎輸出經由傳動系統傳遞至車輪，並由懸吊與輪胎協助車輛穩定行駛；各系統的設計與保養方式依車型而異。</p></article>
+        </section>
+
+        <section aria-labelledby="transmissionComparisonTitle">
+          <h3 id="transmissionComparisonTitle">傳動系統比較</h3>
+          <div class="table-wrapper"><table><caption>常見傳動形式特性比較</caption><thead><tr><th scope="col">傳動形式</th><th scope="col">常見特點</th><th scope="col">保養提醒</th></tr></thead><tbody><tr><th scope="row">鏈條傳動</th><td>結構直接，常見於檔車</td><td>依車主手冊定期檢查與潤滑</td></tr><tr><th scope="row">皮帶傳動</th><td>常見於速克達</td><td>依車款保養週期檢查及更換</td></tr></tbody></table></div>
+        </section>
+
+        <section aria-labelledby="partsComparisonTitle">
+          <h3 id="partsComparisonTitle">原廠與改裝零件比較</h3>
+          <div class="table-wrapper"><table><caption>零件選擇注意事項</caption><thead><tr><th scope="col">項目</th><th scope="col">原廠零件</th><th scope="col">改裝零件</th></tr></thead><tbody><tr><th scope="row">相容與保固</th><td>依車型設計，依原廠保固條款辦理</td><td>需確認相容性，可能影響保固</td></tr><tr><th scope="row">選擇建議</th><td>重視原廠規格與穩定性</td><td>評估法規、安全及實際需求</td></tr></tbody></table></div>
+        </section>
+
+        <form id="knowledgeQuiz" action="about.html#rider-garage" method="get">
+          <fieldset>
+            <legend>機車知識測驗</legend>
+            <p id="quizQuestion">日常檢查輪胎時，最應優先確認哪些項目？</p>
+            <label for="quizAnswer">選擇答案</label>
+            <select id="quizAnswer" name="quizAnswer">
+              <option value="">請選擇</option>
+              <option value="pressure-wear">胎壓與胎面磨耗</option>
+              <option value="paint">車身顏色</option>
+              <option value="seat">座墊清潔狀況</option>
+            </select>
+            <button type="submit">檢查答案</button>
+            <p id="quizFeedback" aria-live="polite">完成作答後，結果將顯示於此。</p>
+          </fieldset>
+        </form>
+      </div>
+
+      <article id="garageArticleDetail" class="garage-article-detail" aria-labelledby="garageDetailTitle" hidden>
+        <a class="button button-secondary garage-back-link" href="about.html#rider-garage">返回知識中心</a>
+        <div id="garageArticleError" class="garage-empty-state" role="alert" hidden>
+          <h3>目前找不到這篇文章</h3>
+          <p>文章連結可能已變更，請回到知識中心瀏覽其他內容。</p>
+        </div>
+        <div id="garageArticleView" hidden>
+          <header class="garage-article-header">
+            <p id="garageDetailCategory" class="garage-card-category"></p>
+            <h2 id="garageDetailTitle"></h2>
+            <p id="garageDetailSubtitle" class="garage-article-subtitle"></p>
+            <figure class="garage-detail-cover">
+              <img id="garageDetailCover" src="images/knowledge/knowledge-placeholder.svg" alt="">
+              <figcaption>RIDER GARAGE 知識文章封面示意素材</figcaption>
+            </figure>
+            <dl class="garage-article-meta">
+              <div><dt>作者</dt><dd id="garageDetailAuthor"></dd></div>
+              <div><dt>發布日期</dt><dd><time id="garageDetailPublished"></time></dd></div>
+              <div><dt>更新日期</dt><dd><time id="garageDetailUpdated"></time></dd></div>
+              <div><dt>預估閱讀</dt><dd id="garageDetailReadTime"></dd></div>
+            </dl>
+            <ul id="garageDetailTags" class="garage-card-tags" aria-label="文章標籤"></ul>
+          </header>
+          <div class="garage-reading-tools" aria-label="文章閱讀工具">
+            <div class="garage-font-controls" role="group" aria-label="調整文章字體大小">
+              <button id="garageTextSmaller" class="button button-secondary" type="button" aria-label="縮小文章字體">縮小字體</button>
+              <button id="garageTextReset" class="button button-secondary" type="button">預設字體</button>
+              <button id="garageTextLarger" class="button button-secondary" type="button" aria-label="放大文章字體">放大字體</button>
+            </div>
+            <div class="garage-share-controls" role="group" aria-label="分享文章">
+              <button id="garageCopyArticleUrl" class="button button-secondary" type="button">複製文章網址</button>
+              <button id="garageShareArticle" class="button button-primary" type="button">分享文章</button>
+            </div>
+          </div>
+          <p id="garageReadingStatus" class="garage-status-message" role="status" aria-live="polite"></p>
+          <p id="garageShareStatus" class="garage-status-message" role="status" aria-live="polite"></p>
+          <label class="garage-copy-fallback-label" for="garageShareFallback">手動複製文章網址</label>
+          <input id="garageShareFallback" class="garage-share-fallback" type="text" readonly hidden>
+          <details id="garageArticleTocContainer" class="garage-article-toc">
+            <summary>文章目錄</summary>
+            <nav aria-label="文章章節目錄"><ol id="garageArticleToc"></ol></nav>
+          </details>
+          <div id="garageArticleContent" class="garage-article-content is-font-default"></div>
+          <section class="garage-related-section" aria-labelledby="garageRelatedTitle">
+            <h3 id="garageRelatedTitle">你可能也有興趣</h3>
+            <div id="garageRelatedGrid" class="garage-article-grid garage-related-grid"></div>
+          </section>
+        </div>
+      </article>
+    </section>
+    <section aria-labelledby="contactFormTitle"><h2 id="contactFormTitle">聯絡我們</h2><p>此為前端示範表單，未連接訊息寄送服務；資料只在本頁進行格式檢查，不會送出或保存。</p><form id="contactForm" action="about.html" method="post" novalidate><fieldset><legend>留下訊息</legend><label for="contactName">姓名</label><input id="contactName" name="name" type="text" autocomplete="name" required><label for="contactEmail">Email</label><input id="contactEmail" name="email" type="email" autocomplete="email" required><label for="contactMessage">訊息內容</label><textarea id="contactMessage" name="message" rows="5" required></textarea><button type="submit" disabled>檢查訊息</button></fieldset><div id="contactStatus" role="status" aria-live="polite"></div></form></section>
+  </main>
+  <footer class="site-footer">
+    <section class="footer-about" aria-labelledby="footerBrandTitle"><h2 id="footerBrandTitle">SPEED RIDER 狂飆機車販賣</h2><p>陪伴每位騎士探索道路，以適合你的車款開啟不平凡旅程。</p></section>
+    <nav class="footer-navigation" aria-label="快速導覽"><h2>快速導覽</h2><ul><li><a href="motorcycles.html">所有車款</a></li><li><a href="comparison.html">車款比較</a></li><li><a href="configurator.html">客製選車</a></li><li><a href="calculator.html">購車試算</a></li><li><a href="test-ride.html">預約試乘</a></li><li><a href="about.html#rider-garage">RIDER GARAGE</a></li></ul></nav>
+    <section class="footer-contact" aria-labelledby="footerContactTitle"><h2 id="footerContactTitle">聯絡資訊</h2><address>服務專線：<a href="tel:+886-2-2345-6789">02-2345-6789</a><br>電子郵件：<a href="mailto:service@speedrider.example">service@speedrider.example</a></address></section>
+    <nav class="footer-social" aria-label="社群連結"><h2>追蹤我們</h2><ul><li><a href="https://www.facebook.com/" aria-label="Facebook（另開新分頁）">Facebook</a></li><li><a href="https://www.instagram.com/" aria-label="Instagram（另開新分頁）">Instagram</a></li></ul></nav>
+    <p class="copyright"><small>&copy; 2026 SPEED RIDER 狂飆機車販賣。保留一切權利。</small></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="選擇最多三款 SPEED RIDER 機車，並排比較價格、引擎、傳動、懸吊與制動規格。">
+  <title>車款比較｜SPEED RIDER 狂飆機車販賣</title>
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/pages.css"><link rel="stylesheet" href="css/responsive.css"><link rel="stylesheet" href="css/animations.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div id="readingProgress" class="reading-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="SPEED RIDER 狂飆機車販賣首頁"><span class="brand-logo" aria-hidden="true">SR</span><span class="brand-name">SPEED RIDER<span>狂飆機車販賣</span></span></a>
+    <button id="menuToggle" class="menu-toggle" type="button" aria-controls="primaryNavigation" aria-expanded="false" aria-label="開啟或關閉主選單"><span>主選單</span></button>
+    <nav id="primaryNavigation" class="primary-navigation" aria-label="主要導覽"><ul><li><a href="index.html">首頁</a></li><li><a href="motorcycles.html">所有車款</a></li><li><a href="motorcycle-detail.html">車款介紹</a></li><li><a href="comparison.html" aria-current="page">車款比較</a></li><li><a href="configurator.html">客製選車</a></li><li><a href="calculator.html">購車試算</a></li><li><a href="test-ride.html">預約試乘</a></li><li><a href="about.html">品牌資訊</a></li><li><a href="about.html#rider-garage">RIDER GARAGE</a></li></ul></nav>
+  </header>
+  <main id="mainContent">
+    <section class="page-intro" aria-labelledby="pageTitle"><h1 id="pageTitle">車款比較</h1><p>將規格與售價並列，找出最符合你需求的車款。</p></section>
+    <section aria-labelledby="selectModelsTitle">
+      <h2 id="selectModelsTitle">選擇比較車款</h2>
+      <form action="comparison.html" method="get" id="comparisonForm"><fieldset><legend>加入車款（最多 3 款）</legend>
+        <label for="comparisonModel">選擇車款</label><select id="comparisonModel" name="model"><option value="">正在載入車款資料…</option></select><button id="addComparisonButton" type="button">加入比較清單</button>
+      </fieldset></form>
+      <p class="demo-disclaimer">所有售價與規格皆為示範資料，不代表官方售價或真實規格。</p>
+      <p id="comparisonStatus" class="status-message" role="status" aria-live="polite" aria-atomic="true">正在讀取比較清單…</p>
+      <div id="selectedComparisonModels" class="comparison-selected-list" aria-label="已選比較車款"></div>
+    </section>
+    <section aria-labelledby="comparisonTitle">
+      <h2 id="comparisonTitle">比較規格</h2>
+      <div id="comparisonEmpty" class="comparison-empty-state" role="status">
+        <img src="images/motorcycles/motorcycle-placeholder.svg" alt="尚未選擇比較車款的佔位圖">
+        <p>尚未選擇比較車款</p>
+        <a class="button" href="motorcycles.html">前往瀏覽車款</a>
+      </div>
+      <p id="comparisonMinimum" class="status-message" role="status" hidden>已選 1 款，至少再選 1 款才能查看規格比較。</p>
+      <div id="comparisonList" class="comparison-table-wrapper" tabindex="0" aria-label="車款規格比較表，可使用鍵盤瀏覽" hidden></div>
+      <button id="clearComparisonButton" type="button" class="button button-secondary" hidden>清空比較清單</button>
+    </section>
+    <section aria-labelledby="comparisonHelpTitle"><h2 id="comparisonHelpTitle">需要進一步協助？</h2><article><h3>到店體驗適合你的車款</h3><p>規格僅供參考，實際配備與售價依各門市及原廠公告為準。</p><a href="test-ride.html">預約試乘</a></article></section>
+  </main>
+  <footer class="site-footer">
+    <section class="footer-about" aria-labelledby="footerBrandTitle"><h2 id="footerBrandTitle">SPEED RIDER 狂飆機車販賣</h2><p>陪伴每位騎士探索道路，以適合你的車款開啟不平凡旅程。</p></section>
+    <nav class="footer-navigation" aria-label="快速導覽"><h2>快速導覽</h2><ul><li><a href="motorcycles.html">所有車款</a></li><li><a href="comparison.html">車款比較</a></li><li><a href="configurator.html">客製選車</a></li><li><a href="calculator.html">購車試算</a></li><li><a href="test-ride.html">預約試乘</a></li><li><a href="about.html#rider-garage">RIDER GARAGE</a></li></ul></nav>
+    <section class="footer-contact" aria-labelledby="footerContactTitle"><h2 id="footerContactTitle">聯絡資訊</h2><address>服務專線：<a href="tel:+886-2-2345-6789">02-2345-6789</a><br>電子郵件：<a href="mailto:service@speedrider.example">service@speedrider.example</a></address></section>
+    <nav class="footer-social" aria-label="社群連結"><h2>追蹤我們</h2><ul><li><a href="https://www.facebook.com/" aria-label="Facebook（另開新分頁）">Facebook</a></li><li><a href="https://www.instagram.com/" aria-label="Instagram（另開新分頁）">Instagram</a></li></ul></nav>
+    <p class="copyright"><small>&copy; 2026 SPEED RIDER 狂飆機車販賣。保留一切權利。</small></p>
+  </footer>
+</body>
+</html>
